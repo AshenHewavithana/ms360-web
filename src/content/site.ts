@@ -102,9 +102,7 @@ export const interests = [
   "ERP consultancy & planning",
 ] as const;
 
-// TODO: replace with real contact details before launch.
 export const contact = {
-  email: "[EMAIL ADDRESS]",
-  phone: "[PHONE NUMBER]",
-  address: "[OFFICE ADDRESS]",
+  email: "mangalasa@gmail.com",
+  phone: "+94 77 153 0400",
 };

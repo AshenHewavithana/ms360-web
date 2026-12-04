@@ -15,9 +15,12 @@ export function Contact() {
             what it can&apos;t.
           </p>
           <address className="flex flex-col gap-2 pt-4 text-[15px] not-italic text-night-strong">
-            <span>{contact.email}</span>
-            <span>{contact.phone}</span>
-            <span>{contact.address}</span>
+            <a href={`mailto:${contact.email}`} className="w-fit hover:text-white hover:underline">
+              {contact.email}
+            </a>
+            <a href={`tel:${contact.phone.replace(/\s/g, "")}`} className="w-fit hover:text-white hover:underline">
+              {contact.phone}
+            </a>
           </address>
         </div>
 
