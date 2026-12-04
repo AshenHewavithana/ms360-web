@@ -1,0 +1,58 @@
+# Build the static export and copy it to the VPS (served by Nginx at ms360.asia)
+# on every push to main.
+#
+# Needs: secret VPS_SSH_KEY (private key whose public half is in the deploy
+# user's authorized_keys), secret VPS_KNOWN_HOSTS (the server's host key) and
+# variable VPS_HOST (the server's address).
+name: Deploy to VPS
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# One deploy at a time; let an in-progress deploy finish.
+concurrency:
+  group: vps
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: production
+      url: https://ms360.asia
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - name: Build static export
+        run: npm run build
+        env:
+          # Served from the domain root, so no base path.
+          NEXT_PUBLIC_BASE_PATH: ""
+          # Set this repository variable once the form is connected to Odoo.
+          NEXT_PUBLIC_CONTACT_ENDPOINT: ${{ vars.CONTACT_ENDPOINT }}
+
+      - name: Set up SSH
+        run: |
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "${{ secrets.VPS_SSH_KEY }}" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          printf '%s\n' "${{ secrets.VPS_KNOWN_HOSTS }}" > ~/.ssh/known_hosts
+
+      # --delete removes files from old builds; the host key must match VPS_KNOWN_HOSTS.
+      - name: Copy site to the server
+        run: |
+          rsync -rz --delete --chmod=D755,F644 \
+            -e "ssh -i ~/.ssh/deploy_key -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes" \
+            out/ "deploy@${{ vars.VPS_HOST }}:/var/www/ms360/"
