@@ -1,6 +1,12 @@
 import { contact } from "@/content/site";
 import { ContactForm } from "./ContactForm";
+import { MailIcon, PhoneIcon } from "./icons";
 import { Section } from "./Section";
+
+const contactLink = "group flex w-fit items-center gap-3 hover:text-white";
+// Fixed light teal: the panel is dark in both themes.
+const contactIcon =
+  "grid size-9 shrink-0 place-items-center rounded-full bg-white/6 text-[#2bb8b0] ring-1 ring-night-line transition-colors group-hover:bg-[#2bb8b0]/15";
 
 export function Contact() {
   return (
@@ -14,11 +20,17 @@ export function Contact() {
             Tell us where you are today. We&apos;ll come back with an honest view of what Odoo can do for you — and
             what it can&apos;t.
           </p>
-          <address className="flex flex-col gap-2 pt-4 text-[15px] not-italic text-night-strong">
-            <a href={`mailto:${contact.email}`} className="w-fit hover:text-white hover:underline">
+          <address className="flex flex-col gap-3 pt-4 text-[15px] not-italic text-night-strong">
+            <a href={`mailto:${contact.email}`} className={contactLink}>
+              <span className={contactIcon}>
+                <MailIcon width={17} height={17} />
+              </span>
               {contact.email}
             </a>
-            <a href={`tel:${contact.phone.replace(/\s/g, "")}`} className="w-fit hover:text-white hover:underline">
+            <a href={`tel:${contact.phone.replace(/\s/g, "")}`} className={contactLink}>
+              <span className={contactIcon}>
+                <PhoneIcon width={17} height={17} />
+              </span>
               {contact.phone}
             </a>
           </address>
