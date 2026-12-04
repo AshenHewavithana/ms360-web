@@ -3,7 +3,18 @@
 import { useState, type FormEvent } from "react";
 import { interests } from "@/content/site";
 
-type Status = { kind: "idle" } | { kind: "sending" } | { kind: "sent" } | { kind: "error"; message: string };
+type Status =
+  | { kind: "idle" }
+  | { kind: "sending" }
+  | { kind: "sent" }
+  | { kind: "preview" }
+  | { kind: "error"; message: string };
+
+/**
+ * Where enquiries are sent (e.g. an Odoo endpoint), set at build time.
+ * Until it is set, the form is a preview: submitting explains that it isn't connected yet.
+ */
+const ENDPOINT = process.env.NEXT_PUBLIC_CONTACT_ENDPOINT;
 
 const field =
   "rounded-xl border border-night-line bg-night-field px-3.5 text-[15px] text-white outline-none focus:border-teal focus:ring-2 focus:ring-teal/40";
@@ -15,9 +26,13 @@ export function ContactForm() {
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const form = e.currentTarget;
+    if (!ENDPOINT) {
+      setStatus({ kind: "preview" });
+      return;
+    }
     setStatus({ kind: "sending" });
     try {
-      const res = await fetch("/api/contact", {
+      const res = await fetch(ENDPOINT, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(Object.fromEntries(new FormData(form))),
@@ -70,6 +85,11 @@ export function ContactForm() {
         </button>
         <p role="status" aria-live="polite" className="text-sm">
           {status.kind === "sent" && <span className="text-night-strong">Thanks — we&apos;ll be in touch shortly.</span>}
+          {status.kind === "preview" && (
+            <span className="text-night-strong">
+              The enquiry form is being connected — please reach us using the details here for now.
+            </span>
+          )}
           {status.kind === "error" && <span className="text-[#ffb4b4]">{status.message}</span>}
         </p>
       </div>

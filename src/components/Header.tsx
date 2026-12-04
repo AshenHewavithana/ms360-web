@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore, type MouseEvent, type RefObject } from "react";
+import { basePath } from "@/lib/paths";
 import { ThemeToggle } from "./ThemeToggle";
 
 const links = [
@@ -134,8 +135,8 @@ export function Header() {
         }`}
       >
         <Link href="/" onClick={goHome} aria-label="MS360 home" className="shrink-0">
-          <Image src="/ms360-logo.png" alt="MS360" width={451} height={96} priority className="h-6 w-auto sm:h-7 dark:hidden" />
-          <Image src="/ms360-logo-white.png" alt="MS360" width={450} height={96} priority className="hidden h-6 w-auto sm:h-7 dark:block" />
+          <Image src={`${basePath}/ms360-logo.png`} alt="MS360" width={451} height={96} priority className="h-6 w-auto sm:h-7 dark:hidden" />
+          <Image src={`${basePath}/ms360-logo-white.png`} alt="MS360" width={450} height={96} priority className="hidden h-6 w-auto sm:h-7 dark:block" />
         </Link>
 
         <nav ref={navRef} aria-label="Main" className="relative hidden items-center gap-1 text-sm font-medium md:flex">
