@@ -1,26 +1,189 @@
 @import "tailwindcss";
+@import "./module-visuals.css";
+@import "./scroll-motion.css";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* `dark:` utilities follow the data-theme attribute on <html> (set by ThemeToggle). */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/*
+ * Theme colours. Utilities (bg-page, text-ink, …) read these variables, so the
+ * whole site switches when <html data-theme="dark"> is set.
+ * `.theme-light` pins a subtree to light colours (the module hover cards).
+ */
+:root,
+[data-theme="dark"] .theme-light {
+  color-scheme: light;
+
+  --page: #ffffff;
+  --surface: #ffffff; /* cards, chips, badges */
+  --mist: #f4f3f5; /* alternate section bands, soft buttons */
+  --line: #e8e6ea;
+
+  --ink: #0f0d10;
+  --ink-soft: #3d3842;
+  --muted: #5f5a64;
+  --subtle: #6e6973; /* 5.3:1 on white */
+
+  --plum: #6b1d5c; /* brand fill (white text on it) */
+  --accent: #6b1d5c; /* brand-coloured text */
+  --teal: #00807c;
+
+  --night: #141016; /* contact panel */
+  --dot: rgb(15 13 16 / 0.11); /* hero dot grid */
+
+  --plum-soft: #f3e8f0;
+  --skel: #d3ced7;
+  --track: #e1dee4;
+  --out: #c9a3bf;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --page: #121014;
+  --surface: #1f1a23;
+  --mist: #1a161d;
+  --line: #2e2833;
+
+  --ink: #f4f1f6;
+  --ink-soft: #d6d0da;
+  --muted: #b4adb9;
+  --subtle: #9b94a1; /* 6.4:1 on page */
+
+  --plum: #8a2f78; /* still 7.6:1 under white text */
+  --accent: #e3a8d6; /* 9.6:1 on page */
+  --teal: #2bb8b0;
+
+  --night: #1c1720;
+  --dot: rgb(255 255 255 / 0.08);
+
+  --plum-soft: #3a2235;
+  --skel: #4a4350;
+  --track: #3a3440;
+  --out: #8e5f84;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-geist-sans), Inter, system-ui, sans-serif;
+
+  --color-page: var(--page);
+  --color-surface: var(--surface);
+  --color-mist: var(--mist);
+  --color-line: var(--line);
+
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-muted: var(--muted);
+  --color-subtle: var(--subtle);
+
+  --color-plum: var(--plum);
+  --color-plum-tint: #ebdde8;
+  --color-accent: var(--accent);
+  --color-teal: var(--teal);
+
+  /* Module hover-card illustrations */
+  --color-plum-soft: var(--plum-soft);
+  --color-skel: var(--skel);
+  --color-track: var(--track);
+  --color-out: var(--out);
+
+  /* Contact panel (dark in both themes) */
+  --color-night: var(--night);
+  --color-night-field: #1e1921;
+  --color-night-line: #3a3340;
+  --color-night-text: #b9b2be;
+  --color-night-strong: #e4dee8;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
   }
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--page);
+  color: var(--ink);
+  transition: background-color 200ms ease;
+}
+
+a {
+  transition: color 150ms ease, background-color 150ms ease;
+}
+
+/* ---------- Nav bar: rotating gradient lining ---------- */
+
+@property --nav-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+.nav-lining {
+  position: relative;
+}
+
+.nav-lining::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  padding: 1.5px; /* lining thickness */
+  border-radius: inherit;
+  background: conic-gradient(
+    from var(--nav-angle),
+    #6b1d5c,
+    #00807c,
+    #c06aa9,
+    #2bb8b0,
+    #6b1d5c
+  );
+  /* Show only the padding ring, so the glass inside stays see-through. */
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  opacity: 0.45;
+  transition: opacity 300ms ease;
+  pointer-events: none;
+}
+
+.nav-lining[data-floating="true"]::before {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .nav-lining::before {
+    animation: nav-spin 10s linear infinite;
+  }
+}
+
+@keyframes nav-spin {
+  to {
+    --nav-angle: 360deg;
+  }
+}
+
+/* ---------- Theme switch: circular reveal from the toggle ---------- */
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-new(root) {
+  animation: theme-reveal 650ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes theme-reveal {
+  from {
+    clip-path: circle(0 at var(--reveal-x, 50%) var(--reveal-y, 0));
+  }
+  to {
+    clip-path: circle(var(--reveal-r, 150vmax) at var(--reveal-x, 50%) var(--reveal-y, 0));
+  }
 }

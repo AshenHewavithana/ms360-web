@@ -1,0 +1,87 @@
+/*
+ * Scroll motion, tied to scroll position (CSS scroll-driven animations), so
+ * every effect plays in reverse when scrolling back up.
+ *
+ * Everything here is progressive: without support for animation-timeline, or
+ * with reduced motion requested, nothing is hidden and nothing moves.
+ *
+ * Ranges are measured from the moment an element's top edge crosses the
+ * bottom of the viewport ("cover 0%"), in viewport heights, so short and tall
+ * elements arrive at the same pace. Content is fully in by 14vh — less than a
+ * section's bottom padding — so nothing rests half-faded once a section is in view.
+ */
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    /* 1a. Rise in: headings, labels, cards. --i staggers items in a row. */
+    .reveal {
+      animation: reveal-in linear both;
+      animation-timeline: view();
+      animation-range: cover calc(var(--i, 0) * 3vh) cover calc(14vh + var(--i, 0) * 3vh);
+    }
+
+    /* 1b. Recede: a section's content shrinks and dims slightly as it slides under the nav. */
+    .recede {
+      transform-origin: 50% 100%;
+      animation: recede linear both;
+      animation-timeline: view();
+      animation-range: cover calc(100% - 45vh) cover 100%;
+    }
+
+    /* 1c. Approach rows: the divider draws left to right, then the row's content follows. */
+    .draw-row {
+      view-timeline: --row block;
+    }
+    .draw-row::before {
+      animation: draw-x linear both;
+      animation-timeline: --row;
+      animation-range: cover 0% cover 18vh;
+    }
+    .draw-row > * {
+      animation: reveal-in linear both;
+      animation-timeline: --row;
+      animation-range: cover 4vh cover 14vh;
+    }
+
+    /* 1c. Why MS360: the teal bars grow to full width. */
+    .grow-bar {
+      transform-origin: 0 50%;
+      animation: draw-x linear both;
+      animation-timeline: view();
+      animation-range: cover calc(var(--i, 0) * 3vh) cover calc(14vh + var(--i, 0) * 3vh);
+    }
+  }
+}
+
+/* The Approach divider is a pseudo-element so it can draw; it is a plain line by default. */
+.draw-row {
+  position: relative;
+}
+.draw-row::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 1px;
+  background: var(--line);
+  transform-origin: 0 50%;
+}
+
+@keyframes reveal-in {
+  from {
+    opacity: 0;
+    translate: 0 16px;
+  }
+}
+
+@keyframes recede {
+  to {
+    opacity: 0.45;
+    scale: 0.98;
+  }
+}
+
+@keyframes draw-x {
+  from {
+    scale: 0 1;
+  }
+}

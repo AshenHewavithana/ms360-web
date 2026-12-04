@@ -1,0 +1,208 @@
+/*
+ * Animations for the hero module hover cards (src/components/modules).
+ * Cards mount when opened, so every animation plays once per open.
+ * Resting states live outside the media query; with reduced motion the
+ * card simply appears at its final frame.
+ */
+
+.mv-deal {
+  transform: translateX(-5px) rotate(-4deg);
+}
+
+/* Let CSS transforms on SVG parts pivot around their own box. */
+.mv-coin,
+.mv-sway {
+  transform-box: fill-box;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .mv-card {
+    animation: mv-card 180ms ease-out both;
+  }
+
+  /* Shared building blocks; --d sets a per-element delay. */
+  .mv-pop-in {
+    animation: mv-pop-in 260ms cubic-bezier(0.3, 1.6, 0.5, 1) var(--d, 0ms) both;
+  }
+  .mv-grow-y {
+    transform-origin: bottom;
+    animation: mv-grow-y 450ms cubic-bezier(0.2, 0.8, 0.2, 1) var(--d, 0ms) both;
+  }
+  .mv-grow-x {
+    transform-origin: left;
+    animation: mv-grow-x 400ms ease-out var(--d, 0ms) both;
+  }
+  .mv-rise {
+    animation: mv-rise 300ms ease-out var(--d, 0ms) both;
+  }
+  .mv-fade {
+    animation: mv-fade 300ms ease-out var(--d, 0ms) both;
+  }
+
+  /* Sales: the deal moves from Qualified into Won; the salesperson cheers. */
+  .mv-deal {
+    animation: mv-deal 420ms cubic-bezier(0.3, 0.7, 0.3, 1.1) 150ms both;
+  }
+  .mv-cheer {
+    animation: mv-cheer 280ms ease-in-out 540ms 2;
+  }
+
+  /* Inventory: bars grow, the low one pulses; the worker rolls in. */
+  .mv-low {
+    transform-origin: bottom;
+    animation:
+      mv-grow-y 450ms cubic-bezier(0.2, 0.8, 0.2, 1) var(--d, 0ms) both,
+      mv-pulse 520ms ease-in-out 620ms 1;
+  }
+  .mv-roll-in {
+    animation: mv-roll-in 520ms cubic-bezier(0.2, 0.8, 0.2, 1) 120ms both;
+  }
+
+  /* Manufacturing: the worker pushes the bar to 66 % while the gear turns. */
+  .mv-fill {
+    transform-origin: left;
+    animation: mv-grow-x 700ms cubic-bezier(0.4, 0, 0.2, 1) 100ms both;
+  }
+  .mv-push {
+    animation: mv-push 700ms cubic-bezier(0.4, 0, 0.2, 1) 100ms both;
+  }
+  .mv-spin {
+    animation: mv-spin 800ms ease-out both;
+  }
+
+  /* Accounting: the PAID stamp lands; the coin flips. */
+  .mv-stamp {
+    animation: mv-stamp 260ms cubic-bezier(0.3, 1.4, 0.5, 1) 560ms both;
+  }
+  .mv-coin {
+    transform-origin: center;
+    animation: mv-coin 600ms ease-in-out 200ms 1;
+  }
+
+  /* HR: the umbrella sways once. */
+  .mv-sway {
+    transform-origin: bottom center;
+    animation: mv-sway 1.6s ease-in-out 300ms 1;
+  }
+
+  /* Custom: the developer walks in; the empty slot lights up. */
+  .mv-walk-in {
+    animation: mv-walk-in 650ms ease-out both;
+  }
+  .mv-slot {
+    animation: mv-slot 700ms ease-in-out 560ms 1;
+  }
+}
+
+@keyframes mv-card {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.96);
+  }
+}
+@keyframes mv-pop-in {
+  from {
+    opacity: 0;
+    transform: scale(0);
+  }
+}
+@keyframes mv-grow-y {
+  from {
+    transform: scaleY(0);
+  }
+}
+@keyframes mv-grow-x {
+  from {
+    transform: scaleX(0);
+  }
+}
+@keyframes mv-rise {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+}
+@keyframes mv-fade {
+  from {
+    opacity: 0;
+    transform: scale(0.85);
+  }
+}
+@keyframes mv-deal {
+  from {
+    transform: translate(-72px, 29px) rotate(0deg);
+  }
+}
+@keyframes mv-cheer {
+  50% {
+    transform: translateY(-3px);
+  }
+}
+@keyframes mv-pulse {
+  50% {
+    opacity: 0.55;
+  }
+}
+@keyframes mv-roll-in {
+  from {
+    opacity: 0;
+    transform: translateX(40px);
+  }
+}
+@keyframes mv-push {
+  from {
+    transform: translateX(-120px);
+  }
+}
+@keyframes mv-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes mv-stamp {
+  from {
+    opacity: 0;
+    transform: scale(1.5);
+  }
+}
+@keyframes mv-coin {
+  25% {
+    transform: scaleX(0);
+  }
+  50% {
+    transform: scaleX(-1);
+  }
+  75% {
+    transform: scaleX(0);
+  }
+}
+@keyframes mv-sway {
+  25% {
+    transform: rotate(-4deg);
+  }
+  75% {
+    transform: rotate(4deg);
+  }
+}
+@keyframes mv-walk-in {
+  0% {
+    opacity: 0;
+    transform: translate(28px, 0);
+  }
+  25% {
+    opacity: 1;
+    transform: translate(21px, -2px);
+  }
+  50% {
+    transform: translate(14px, 0);
+  }
+  75% {
+    transform: translate(7px, -2px);
+  }
+}
+@keyframes mv-slot {
+  50% {
+    border-color: var(--color-plum);
+    background-color: rgb(107 29 92 / 0.08);
+  }
+}
