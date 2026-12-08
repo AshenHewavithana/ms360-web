@@ -1,3 +1,6 @@
+/** Canonical address of the live site, used in metadata, robots.txt and sitemap.xml. */
+export const siteUrl = "https://ms360.asia";
+
 /** Hero module chips; title + caption appear in each chip's hover card. */
 export const modules = [
   {
@@ -103,6 +106,12 @@ export const interests = [
 ] as const;
 
 export const contact = {
-  email: "mangalasa@gmail.com",
+  /** Main address: used for search-engine business info (layout.tsx). */
+  email: "info@ms360.asia",
+  /** Shown in the contact panel, in this order. */
+  emails: [
+    { label: "General enquiries", address: "info@ms360.asia", icon: "chat" },
+    { label: "Sales", address: "sales@ms360.asia", icon: "briefcase" },
+  ],
   phone: "+94 77 153 0400",
-};
+} as const;

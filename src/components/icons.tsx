@@ -42,15 +42,6 @@ export function ClockIcon(props: SVGProps<SVGSVGElement>) {
   );
 }
 
-export function MailIcon(props: SVGProps<SVGSVGElement>) {
-  return (
-    <svg {...base} {...props}>
-      <rect x="3" y="5" width="18" height="14" rx="2.5" />
-      <polyline points="3.5 6.5 12 13 20.5 6.5" />
-    </svg>
-  );
-}
-
 export function PhoneIcon(props: SVGProps<SVGSVGElement>) {
   return (
     <svg {...base} {...props}>
@@ -58,5 +49,40 @@ export function PhoneIcon(props: SVGProps<SVGSVGElement>) {
     </svg>
   );
 }
+
+/** General enquiries: a speech bubble. */
+export function ChatIcon(props: SVGProps<SVGSVGElement>) {
+  return (
+    <svg {...base} {...props}>
+      <path d="M5.5 4h13A2.5 2.5 0 0 1 21 6.5v8a2.5 2.5 0 0 1-2.5 2.5H10l-4.5 3.5V17A2.5 2.5 0 0 1 3 14.5v-8A2.5 2.5 0 0 1 5.5 4z" />
+      <line x1="8" y1="9" x2="16" y2="9" />
+      <line x1="8" y1="12.5" x2="13" y2="12.5" />
+    </svg>
+  );
+}
+
+/** Sales: a briefcase. */
+export function BriefcaseIcon(props: SVGProps<SVGSVGElement>) {
+  return (
+    <svg {...base} {...props}>
+      <rect x="3" y="7" width="18" height="13" rx="2.5" />
+      <path d="M9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7" />
+      <path d="M3 12.5h18" />
+      <line x1="12" y1="11" x2="12" y2="14" />
+    </svg>
+  );
+}
+
+/** A named person: head and shoulders. */
+export function UserIcon(props: SVGProps<SVGSVGElement>) {
+  return (
+    <svg {...base} {...props}>
+      <circle cx="12" cy="8" r="4" />
+      <path d="M4.5 20.5a7.5 7.5 0 0 1 15 0" />
+    </svg>
+  );
+}
+
+export const contactIcons = { chat: ChatIcon, briefcase: BriefcaseIcon, user: UserIcon };
 
 export const serviceIcons = { grid: GridIcon, code: CodeIcon, clock: ClockIcon };
